@@ -1,0 +1,24 @@
+const mongoose = require('mongoose');
+const { VerificationStatus } = require('../constants/status');
+
+const OwnerProfileSchema = new mongoose.Schema(
+  {
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+    businessName: { type: String, trim: true },
+    verificationStatus: {
+      type: String,
+      enum: Object.values(VerificationStatus),
+      default: VerificationStatus.PENDING,
+    },
+    idDocumentPublicId: { type: String },       // Cloudinary public_id
+    authorityDocumentPublicId: { type: String },
+    adminReviewNote: { type: String },
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    reviewedAt: { type: Date },
+  },
+  { timestamps: true },
+);
+
+const OwnerProfile = mongoose.model('OwnerProfile', OwnerProfileSchema);
+
+module.exports = { OwnerProfile };
